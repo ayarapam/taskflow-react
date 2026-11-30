@@ -16,9 +16,18 @@ test.describe('Login', () => {
         await page.getByPlaceholder('Email').fill(process.env.E2E_EMAIL);
         await page.getByPlaceholder('Senha').fill('senha-errada');
         await page.getByRole('button', { name: 'Entrar' }).click();
-        
+
         await expect(page.locator('.login-erro')).toBeVisible();
         await expect(page).toHaveURL('/login');
     });
 
+    test('sem login, o Kanban manda para a tela de login', async ({ page }) => {
+
+        await page.goto('/');
+
+        await expect(page).toHaveURL('/login');
+
+    });
+
 });
+
