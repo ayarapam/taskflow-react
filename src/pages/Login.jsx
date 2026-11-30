@@ -22,9 +22,9 @@ function Login() {
       });
 
       const {token, usuario} = resposta.data;
+
       login (usuario, token);
       navigate('/')
-
     } catch (err){
       setErro(mensagensDeErro(err).join(" "));
       setShake(true);
