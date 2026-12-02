@@ -22,12 +22,9 @@ test.describe('Login', () => {
     });
 
     test('sem login, o Kanban manda para a tela de login', async ({ page }) => {
-
         await page.goto('/');
-
         await expect(page).toHaveURL('/login');
-
     });
-
+    
 });
 
