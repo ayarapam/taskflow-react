@@ -22,8 +22,8 @@ test('ciclo de vida de uma tarefa: criar, mover e excluir', async ({ page }) => 
 
     // CT-01 · criar e conferir que ficou no banco (F5)
     await page.getByTitle('Nova tarefa em A Fazer').click();
-    await page.getByLabel('Tarefa').fill(nome);
-    await page.getByLabel('Prioridade').selectOption({ label: 'Alta' });
+    await page.locator('#tarefa-texto').fill(nome);
+    await page.locator('#tarefa-prioridade').selectOption({ label: 'Alta' });
     await page.getByRole('button', { name: 'Salvar' }).click();
     await expect(coluna(page, 'A Fazer').getByText(nome)).toBeVisible();
     await page.reload();
@@ -44,7 +44,7 @@ test('ciclo de vida de uma tarefa: criar, mover e excluir', async ({ page }) => 
         console.log('Confirmação:', dialog.message());
         await dialog.accept();
     });
-    await card.getByRole('button', { name: 'X' }).click();
+    await card.getByRole('button', { name: 'Excluir tarefa' }).click();
     // Confere se a tarefa foi excluída
     await expect(page.getByText(nome)).toHaveCount(0);
     // Confere se continua excluída após F5
