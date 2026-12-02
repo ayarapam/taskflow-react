@@ -61,7 +61,7 @@ describe('ListaTarefas', () => {
             onDeletar={onDeletar} />
         );
 
-        const botoesX = screen.getAllByRole('button', { name: 'X' });
+        const botoesX = screen.getAllByRole('button', { name: 'Excluir tarefa' });
         await user.click(botoesX[1]);
 
         expect(onDeletar).toHaveBeenCalledWith(2);
@@ -83,7 +83,7 @@ describe('ListaTarefas', () => {
             />
         );
 
-        const botoesX = screen.getAllByRole('button', { name: 'X' });
+        const botoesX = screen.getAllByRole('button', { name: 'Excluir tarefa' });
         await user.click(botoesX[1]);
 
         expect(window.confirm).toHaveBeenCalled();

@@ -92,15 +92,13 @@ test("Exercício 3 - criar, avançar, voltar e excluir tarefa", async ({ page })
     await expect(tarefa).toBeVisible();
 
     // Aceita a confirmação de exclusão
-
-    // Aceita a confirmação de exclusão
     page.once("dialog", async dialog => {
         console.log("Confirmação:", dialog.message());
         await dialog.accept();
     });
 
     // Exclui pelo botão X
-    await tarefa.getByRole("button", { name: "X" }).click();
+    await tarefa.getByRole("button", { name: "Excluir tarefa" }).click();
 
     // Confere a exclusão
     await expect(tarefa).toHaveCount(0);
